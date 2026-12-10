@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to Ciniel</title>
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<!-- Trakt sends the app's sign-in code here. The app's sign-in sheet catches
+     this address before it loads (ciniel.app is tied to the app by
+     /.well-known/apple-app-site-association), so this page only shows when
+     that handoff didn't happen. The code is useless without the app's PKCE
+     verifier; still, never pass it on. -->
+<meta name="referrer" content="no-referrer">
+
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__mark" href="/">Ciniel</a>
+    <span class="btn btn--soon nav__cta">Coming soon</span>
+  </div>
+</header>
+
+<main class="legal" id="main">
+  <div class="wrap legal__wrap">
+    <p class="eyebrow">Trakt</p>
+    <h1 class="h2">Head back to Ciniel.</h1>
+    <div class="legal__group">
+      <p class="body">Trakt sends you here after you let Ciniel in. The app normally picks this up before the page even loads, so this time the sign-in didn&rsquo;t reach it. Close this window and tap Connect Trakt again.</p>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

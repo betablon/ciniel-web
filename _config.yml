@@ -5,3 +5,7 @@
 exclude:
   - scripts
   - site-design
+# Jekyll skips dot-folders. Serve the one iOS reads to trust ciniel.app for
+# the app's Trakt sign-in callback.
+include:
+  - .well-known
