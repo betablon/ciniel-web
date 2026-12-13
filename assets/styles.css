@@ -404,12 +404,17 @@ ul, ol { padding: 0; list-style: none; }
 /* ── footer ─────────────────────────────────────────────── */
 
 .foot { border-top: 1px solid var(--hair); padding: 40px 0 56px; }
-.foot__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 36px; }
+.foot__inner { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px 36px; }
 .foot__mark { font-size: 15px; font-weight: 600; }
 .foot__links { display: flex; gap: 26px; flex: 1 1 auto; }
 .foot__links a { font-size: 14px; color: var(--ink-3); }
 .foot__links a:hover { color: #fff; }
-.foot__legal { flex: 1 1 100%; font-size: 12px; line-height: 1.6; color: var(--ink-4); max-width: 52em; }
+.foot__legal { grid-column: 1 / -1; font-size: 12px; line-height: 1.6; color: var(--ink-4); max-width: 52em; }
+.foot__legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Eiland Studio: the 16 px creme tile (drawn on the pixel grid, so exactly 16 px) and the other apps. */
+.foot__studio { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.foot__studio img { display: block; width: 16px; height: 16px; }
+.foot__apps { list-style: none; margin: 0; padding: 0; }
 
 /* ── legal pages ────────────────────────────────────────────
    Impressum, privacy and terms share this. One measure, no glows, no
@@ -513,6 +518,7 @@ html:has(.legal) { scroll-behavior: auto; }
   .ticket__stub svg { width: 22px; height: 17px; }
   .twoup { gap: 26px; }
   .plan { padding: 30px 24px 28px; }
+  .foot__inner { grid-template-columns: minmax(0, 1fr); }
   .foot__links { gap: 18px 22px; flex-wrap: wrap; }
 }
 
