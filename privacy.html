@@ -35,15 +35,15 @@
 
     <!-- ══════════════ ENGLISH ══════════════ -->
     <section id="en" data-lang-panel="en" aria-label="English">
-      <p class="eyebrow legal__meta">Last updated 12 September 2026</p>
+      <p class="eyebrow legal__meta">Last updated 13 December 2026</p>
 
       <div class="legal__summary">
         <h2 class="h4">In short</h2>
         <div class="legal__doc">
           <ul>
-            <li>Ciniel has no accounts and no servers of its own. Your journal is kept on your device and, if you use iCloud sync with Ciniel Pro, in your own private iCloud storage. We can’t see it. If you connect your Trakt account, what you log from then on is also sent to Trakt, and reviews posted there are public.</li>
+            <li>Ciniel has no accounts and no servers of its own. Your journal is kept on your device. We can’t see it. If you connect your Trakt account, what you log from then on is also sent to Trakt, and reviews posted there are public.</li>
             <li>The app contains no analytics, no advertising, no tracking and no third-party code that reports back to anyone.</li>
-            <li>To show you films, your device asks TMDB directly. Trakt only hears from your device when you import a Trakt profile or connect your Trakt account. Apple handles purchases and iCloud.</li>
+            <li>To show you films, your device asks TMDB directly. Trakt only hears from your device when you import a Trakt profile or connect your Trakt account. Apple handles purchases.</li>
             <li>The app sends nothing to us. Your personal data only reaches us if you email us; the providers that deliver this website process visitors’ IP addresses (<a href="#en-website">section 12</a>).</li>
           </ul>
         </div>
@@ -115,7 +115,11 @@
         <p>Trakt (trakt.tv) is a separate service for keeping track of what you watch. Ciniel works with it in two ways, both only when you ask. Until you do, the app sends nothing to Trakt.</p>
 
         <h3>Importing a Trakt profile (free)</h3>
-        <p>You type a Trakt username, and the app reads that profile’s public information from Trakt: its username, display name, profile picture, join date and watch statistics, its watch history, ratings, watchlist and public comments on films. No Trakt sign-in is involved. Trakt receives your IP address and the username you asked for. What the app reads is added to your journal on your device. Nothing is written to Trakt.</p>
+        <p>You can import in two ways. Either way, the app reads the profile’s username, display name, profile picture, join date and watch statistics, its watch history, ratings, watchlist and comments on films, and adds what it reads to your journal on your device. Nothing is written to Trakt.</p>
+        <ul>
+          <li><strong>With a one-time sign-in.</strong> You sign in on Trakt’s own page (how this works is described below). Trakt gives the app an access token, and the app reads your own profile with it, in full and even if it is private. The token is used only for these reads and is kept only in the app’s memory; it is never saved on your device. As soon as the reads are done, or you cancel, the app discards the token and asks Trakt to revoke it; if that request doesn’t reach Trakt, the token expires there by itself. While the token exists, Trakt lists Ciniel among the apps connected to your account; the sign-in doesn’t set up a lasting connection. Trakt receives your IP address and, with each read, the token.</li>
+          <li><strong>With a username.</strong> You type a Trakt username, and the app reads that profile’s public information. No sign-in is involved. Trakt receives your IP address and the username you asked for.</li>
+        </ul>
 
         <h3>Connecting your Trakt account (Ciniel Pro)</h3>
         <p>To connect, you sign in on Trakt’s own page. Your Trakt password goes only to Trakt, never to the app or to us. Trakt then gives the app access tokens, which are kept in the iOS Keychain on your device. While you are connected, Ciniel exchanges data with your Trakt account, also in the background:</p>
@@ -126,16 +130,17 @@
           <li>Searches, the Discover lists and film details are requested from Trakt, including the words you type into search.</li>
           <li>It shows other Trakt members’ public comments on a film, loaded from Trakt.</li>
         </ul>
-        <p>Profile pictures (your own on your Profile, and those shown during an import and next to comments) are loaded from the web address Trakt provides for them; the server behind that address receives your IP address.</p>
+        <p>Both sign-ins, for an import and for connecting, work the same way. You sign in on Trakt’s own page, in a browser window the app opens; your Trakt password goes only to Trakt, never to the app or to us. Trakt then sends a one-time code back to the address ciniel.app/auth/callback, and the app exchanges it at Trakt for the token. The app normally catches that address before the page loads. If it doesn’t, your browser opens the page on this website, and its hosting providers process the request, including the code, as described in <a href="#en-website">section 12</a>. The code is of no use to anyone else: exchanging it also takes a key that is made afresh for each sign-in and that only the app on your device has.</p>
+        <p>Profile pictures (your own on your Profile, and those shown during an import and next to comments) are loaded only from Trakt’s own servers (trakt.tv and its subdomains), which receive your IP address. A picture that Trakt names at any other address isn’t loaded; a placeholder is shown instead.</p>
         <p>What is stored in your Trakt account is governed by Trakt’s <a href="https://trakt.tv/terms">terms</a> and <a href="https://trakt.tv/privacy">privacy policy</a>, including your profile’s privacy settings. <strong>Legal basis:</strong> Art.&nbsp;6(1)(b) GDPR.</p>
-        <p>You can disconnect at any time by signing out on your Profile. The app then asks Trakt to revoke its access, deletes the tokens, the stored Trakt profile details and any changes not yet sent from your device, and stops syncing; your journal stays on your device. Anything already written to your Trakt account stays there until you remove it on trakt.tv. If you delete the app without disconnecting first, revoke Ciniel’s access in your Trakt account settings.</p>
+        <p>You can disconnect at any time by signing out on your Profile. The app then asks Trakt to revoke its access, deletes the tokens, the stored Trakt profile details and any changes not yet sent from your device, and stops syncing; your journal stays on your device. Anything already written to your Trakt account stays there until you remove it on trakt.tv. If you delete the app without disconnecting first, revoke Ciniel’s access in your Trakt account settings. A one-time import sign-in needs no disconnecting; if Ciniel is still listed among your connected apps on trakt.tv after an import, you can revoke it there.</p>
 
         <h2 id="en-letterboxd">5. Letterboxd import</h2>
         <p>Ciniel has no connection to Letterboxd. To import, you download your data export from Letterboxd yourself and choose the file in Ciniel. The app reads it on your device and adds the films, dates, ratings, rewatches, reviews and watchlist it contains to your journal, together with each entry’s Letterboxd web address (URL), so that importing a newer export later doesn’t create duplicates. The file is not uploaded anywhere, and nothing is sent to Letterboxd. To identify each film, its title and year are looked up at TMDB (<a href="#en-tmdb">section 3</a>). <strong>Legal basis:</strong> Art.&nbsp;6(1)(b) GDPR.</p>
 
-        <h2 id="en-icloud">6. iCloud sync (Ciniel Pro)</h2>
-        <p>With Ciniel Pro, your journal can sync between your iPhone and iPad through Apple’s iCloud (CloudKit). It is stored in the private iCloud database of your Apple Account. We have no access to it. Apple stores it under its iCloud terms and <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. If you aren’t signed in to iCloud, or have turned iCloud off for Ciniel, nothing is synced.</p>
-        <p>You can stop syncing in iOS Settings → [your name] → iCloud, and delete the synced copy in your iCloud storage settings. Deleting the app does not delete the iCloud copy. If Pro ends, syncing stops and each device keeps what it has. <strong>Legal basis:</strong> Art.&nbsp;6(1)(b) GDPR.</p>
+        <h2 id="en-icloud">6. iCloud sync</h2>
+        <p>Ciniel doesn’t sync your journal through iCloud yet, and the app sends nothing to iCloud. Before iCloud sync is offered, this section will describe it, and we will say so in the app or in the App Store release notes (<a href="#en-changes">section 19</a>).</p>
+        <p>Device backups are separate from the app: if you use iCloud Backup, iOS includes Ciniel’s data in it (<a href="#en-retention">section 14</a>).</p>
 
         <h2 id="en-purchases">7. Purchases and Ciniel Pro</h2>
         <p>Ciniel Pro is bought through Apple’s App Store. Apple handles payment and billing; we never receive your name, email address or payment details. Your device receives from Apple a signed record of the purchase (which plan, when it started and ends, whether a free trial is running), and Ciniel checks it on the device to unlock Pro. The count of free logs you’ve used is kept on your device. From Apple we receive only sales and subscription reports that don’t identify you. <strong>Legal basis:</strong> Art.&nbsp;6(1)(b) GDPR. Apple processes purchase data under its own <a href="https://www.apple.com/legal/privacy/">privacy policy</a>.</p>
@@ -162,15 +167,14 @@
         <p>Some of the services described above are based in the United States:</p>
         <ul>
           <li><strong>GitHub and Cloudflare</strong> (this website) are certified under the EU–US Data Privacy Framework, so the European Commission’s adequacy decision covers the transfer (Art.&nbsp;45 GDPR). Cloudflare’s data processing addendum also contains the EU Standard Contractual Clauses (Art.&nbsp;46(2)(c) GDPR), which would apply if that decision ceased to exist.</li>
-          <li><strong>Apple</strong> provides the App Store and iCloud to users in the EU, and our mailbox to us, through Apple Distribution International Ltd. in Ireland, and transfers data to Apple Inc. in the USA on the basis of Standard Contractual Clauses, as described in its <a href="https://www.apple.com/legal/privacy/">privacy policy</a>.</li>
-          <li><strong>TMDB</strong> (TiVo Platform Technologies LLC, part of Xperi) and <strong>Trakt</strong> (Trakt, Inc.) are not certified under the Data Privacy Framework, and no adequacy decision covers them. The app sends them the data described in sections 3 and 4 directly from your device, and only when you use a feature that needs them. The same applies to the servers, chosen by Trakt and possibly outside the EU, from which profile pictures are loaded (section 4); they receive your IP address. These transfers are necessary to provide the feature you are using (Art.&nbsp;49(1)(b) GDPR). The recipients process the data under their own privacy policies.</li>
+          <li><strong>Apple</strong> provides the App Store to users in the EU, and our mailbox to us, through Apple Distribution International Ltd. in Ireland, and transfers data to Apple Inc. in the USA on the basis of Standard Contractual Clauses, as described in its <a href="https://www.apple.com/legal/privacy/">privacy policy</a>.</li>
+          <li><strong>TMDB</strong> (TiVo Platform Technologies LLC, part of Xperi) and <strong>Trakt</strong> (Trakt, Inc.) are not certified under the Data Privacy Framework, and no adequacy decision covers them. The app sends them the data described in sections 3 and 4 directly from your device, and only when you use a feature that needs them. These transfers are necessary to provide the feature you are using (Art.&nbsp;49(1)(b) GDPR). The recipients process the data under their own privacy policies.</li>
         </ul>
         <p>Where no adequacy decision applies, US authorities may be able to access data held in the USA, and you may have fewer ways to enforce your rights than in the EU.</p>
 
         <h2 id="en-retention">14. How long data is kept, and how to delete it</h2>
         <ul>
-          <li><strong>On your device:</strong> until you delete it. You can delete entries in the app at any time; deleting the app removes its data from the device, except the Trakt tokens in the iOS Keychain: iOS keeps those until Ciniel is installed again, which then deletes them. Revoking Ciniel’s access on trakt.tv makes them useless straight away.</li>
-          <li><strong>In iCloud:</strong> until you delete it in your iCloud storage settings (<a href="#en-icloud">section 6</a>).</li>
+          <li><strong>On your device:</strong> until you delete it. You can delete entries in the app at any time; deleting the app removes its data from the device, except the Trakt tokens in the iOS Keychain: iOS keeps those until Ciniel is installed again, which then deletes them. Revoking Ciniel’s access on trakt.tv makes them useless straight away. The token of a one-time import sign-in is never saved (<a href="#en-trakt">section 4</a>).</li>
           <li><strong>In your Trakt account:</strong> under your and Trakt’s control, not ours (<a href="#en-trakt">section 4</a>).</li>
           <li><strong>In device backups:</strong> iCloud Backup and backups on a computer include Ciniel’s data until those backups are deleted.</li>
           <li><strong>Emails to us:</strong> as described in <a href="#en-email">section 11</a>.</li>
@@ -179,7 +183,7 @@
 
         <h2 id="en-rights">15. Your rights</h2>
         <p>Under the GDPR you have the right of access (Art.&nbsp;15), to rectification (Art.&nbsp;16), to erasure (Art.&nbsp;17), to restriction of processing (Art.&nbsp;18), to data portability (Art.&nbsp;20) and to object (Art.&nbsp;21).</p>
-        <p>Because your journal is stored on your device and in your own iCloud, not with us, you can see, correct and delete it yourself in the app at any time. We have no access to it, so we can’t hand it over or delete it for you. We will still answer any request and tell you what, if anything, we hold about you; in practice that is only emails you’ve sent us. Write to <!--email_off--><a href="mailto:hello@ciniel.app">hello@ciniel.app</a><!--/email_off-->; we reply within one month.</p>
+        <p>Because your journal is stored on your device, not with us, you can see, correct and delete it yourself in the app at any time. We have no access to it, so we can’t hand it over or delete it for you. We will still answer any request and tell you what, if anything, we hold about you; in practice that is only emails you’ve sent us. Write to <!--email_off--><a href="mailto:hello@ciniel.app">hello@ciniel.app</a><!--/email_off-->; we reply within one month.</p>
 
         <div class="legal__callout">
           <p><strong>Your right to object.</strong> Where we process your data on the basis of legitimate interests (Art.&nbsp;6(1)(f) GDPR) — delivering this website, crash reports, answering general messages, and keeping correspondence until claims are time-barred — you have the right to object at any time, on grounds relating to your particular situation (Art.&nbsp;21(1) GDPR). We will then stop, unless we can demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves the establishment, exercise or defence of legal claims.</p>
@@ -208,7 +212,7 @@
         <p>Ciniel is not directed at children under 13. Anyone under 16 may use it only with the permission of a parent or guardian (see the <a href="/terms#en-age">Terms of Use</a>). The app doesn’t ask for anyone’s age and collects nothing that would identify a child. If you believe a child has emailed us personal information without permission, tell us and we will delete it.</p>
 
         <h2 id="en-security">18. Security</h2>
-        <p>Your journal is protected on your device by iOS Data Protection (file encryption), and Trakt tokens by the iOS Keychain. Every connection the app and this website make is encrypted (HTTPS). No system is perfectly secure, so protect your device with a passcode.</p>
+        <p>Your journal is protected on your device by iOS Data Protection (file encryption), and the tokens of a connected Trakt account by the iOS Keychain. Every connection the app and this website make is encrypted (HTTPS). No system is perfectly secure, so protect your device with a passcode.</p>
 
         <h2 id="en-changes">19. Changes to this policy</h2>
         <p>When Ciniel or the law changes, we update this policy and the date at the top. If a change materially affects how your data is handled, for example a new service that receives data, we will say so in the app or in the App Store release notes before it takes effect. Earlier versions are available on request.</p>
@@ -220,15 +224,15 @@
 
     <!-- ══════════════ DEUTSCH ══════════════ -->
     <section id="de" lang="de" data-lang-panel="de" aria-label="Deutsch">
-      <p class="eyebrow legal__meta">Stand: 12. September 2026</p>
+      <p class="eyebrow legal__meta">Stand: 13. Dezember 2026</p>
 
       <div class="legal__summary">
         <h2 class="h4">Kurz gesagt</h2>
         <div class="legal__doc">
           <ul>
-            <li>Ciniel hat keine Benutzerkonten und keine eigenen Server. Ihr Journal liegt auf Ihrem Gerät und, wenn Sie mit Ciniel Pro die iCloud-Synchronisierung nutzen, in Ihrem eigenen privaten iCloud-Speicher. Wir können es nicht einsehen. Wenn Sie Ihr Trakt-Konto verbinden, wird auch an Trakt gesendet, was Sie ab dann eintragen, und dort veröffentlichte Rezensionen sind öffentlich.</li>
+            <li>Ciniel hat keine Benutzerkonten und keine eigenen Server. Ihr Journal liegt auf Ihrem Gerät. Wir können es nicht einsehen. Wenn Sie Ihr Trakt-Konto verbinden, wird auch an Trakt gesendet, was Sie ab dann eintragen, und dort veröffentlichte Rezensionen sind öffentlich.</li>
             <li>Die App enthält keine Analyse- oder Tracking-Werkzeuge, keine Werbung und keinen Code von Dritten, der Daten an irgendwen meldet.</li>
-            <li>Filmdaten ruft Ihr Gerät direkt bei TMDB ab. Trakt erfährt nur dann etwas von Ihrem Gerät, wenn Sie ein Trakt-Profil importieren oder Ihr Trakt-Konto verbinden. Käufe und iCloud laufen über Apple.</li>
+            <li>Filmdaten ruft Ihr Gerät direkt bei TMDB ab. Trakt erfährt nur dann etwas von Ihrem Gerät, wenn Sie ein Trakt-Profil importieren oder Ihr Trakt-Konto verbinden. Käufe laufen über Apple.</li>
             <li>Die App sendet uns nichts. Ihre personenbezogenen Daten erreichen uns nur, wenn Sie uns eine E-Mail schreiben; die Anbieter, die diese Website ausliefern, verarbeiten dabei die IP-Adressen der Besucher (<a href="#de-website">Abschnitt 12</a>).</li>
           </ul>
         </div>
@@ -300,7 +304,11 @@
         <p>Trakt (trakt.tv) ist ein eigenständiger Dienst, mit dem man festhält, was man sieht. Ciniel arbeitet auf zwei Arten damit zusammen, beide nur auf Ihren Wunsch. Bis dahin sendet die App nichts an Trakt.</p>
 
         <h3>Import eines Trakt-Profils (kostenlos)</h3>
-        <p>Sie geben einen Trakt-Benutzernamen ein, und die App liest die öffentlichen Angaben dieses Profils bei Trakt aus: Benutzername, Anzeigename, Profilbild, Beitrittsdatum und Sichtungsstatistiken, den Verlauf gesehener Filme, Bewertungen, Merkliste und öffentliche Kommentare zu Filmen. Eine Anmeldung bei Trakt ist dafür nicht nötig. Trakt erhält Ihre IP-Adresse und den angefragten Benutzernamen. Was die App ausliest, wird Ihrem Journal auf Ihrem Gerät hinzugefügt. Bei Trakt wird nichts geschrieben.</p>
+        <p>Sie können auf zwei Arten importieren. In beiden Fällen liest die App Benutzername, Anzeigename, Profilbild, Beitrittsdatum und Sichtungsstatistiken des Profils aus, außerdem den Verlauf gesehener Filme, Bewertungen, Merkliste und Kommentare zu Filmen, und fügt das Ausgelesene Ihrem Journal auf Ihrem Gerät hinzu. Bei Trakt wird nichts geschrieben.</p>
+        <ul>
+          <li><strong>Mit einer einmaligen Anmeldung.</strong> Sie melden sich auf der Seite von Trakt selbst an (wie das abläuft, steht weiter unten). Trakt stellt der App ein Zugriffstoken aus, mit dem sie Ihr eigenes Profil ausliest, vollständig und auch dann, wenn es privat ist. Das Token dient nur diesen Abrufen und liegt nur im Arbeitsspeicher der App; auf Ihrem Gerät gespeichert wird es nie. Sobald die Abrufe abgeschlossen sind oder Sie abbrechen, verwirft die App das Token und bittet Trakt, es zu widerrufen; erreicht diese Bitte Trakt nicht, läuft das Token dort von selbst ab. Solange das Token besteht, führt Trakt Ciniel unter den mit Ihrem Konto verbundenen Apps; eine dauerhafte Verbindung entsteht durch die Anmeldung nicht. Trakt erhält Ihre IP-Adresse und mit jedem Abruf das Token.</li>
+          <li><strong>Mit einem Benutzernamen.</strong> Sie geben einen Trakt-Benutzernamen ein, und die App liest die öffentlichen Angaben dieses Profils aus. Eine Anmeldung bei Trakt ist dafür nicht nötig. Trakt erhält Ihre IP-Adresse und den angefragten Benutzernamen.</li>
+        </ul>
 
         <h3>Verbinden Ihres Trakt-Kontos (Ciniel Pro)</h3>
         <p>Zum Verbinden melden Sie sich auf der Seite von Trakt selbst an. Ihr Trakt-Passwort erhält nur Trakt, weder die App noch wir. Trakt stellt der App daraufhin Zugriffstoken aus, die im iOS-Schlüsselbund auf Ihrem Gerät gespeichert werden. Solange die Verbindung besteht, tauscht Ciniel Daten mit Ihrem Trakt-Konto aus, auch im Hintergrund:</p>
@@ -311,16 +319,17 @@
           <li>Suchanfragen, die Listen unter „Discover“ und Filmdetails ruft die App bei Trakt ab, einschließlich der Wörter, die Sie in die Suche eingeben.</li>
           <li>Die App zeigt öffentliche Kommentare anderer Trakt-Mitglieder zu einem Film an, die sie bei Trakt abruft.</li>
         </ul>
-        <p>Profilbilder (Ihr eigenes in Ihrem Profil sowie die beim Import und neben Kommentaren angezeigten) werden von der Webadresse geladen, die Trakt dafür angibt; der Server hinter dieser Adresse erhält dabei Ihre IP-Adresse.</p>
+        <p>Beide Anmeldungen, für einen Import und zum Verbinden, laufen gleich ab. Sie melden sich auf der Seite von Trakt an, in einem Browserfenster, das die App öffnet; Ihr Trakt-Passwort erhält nur Trakt, weder die App noch wir. Trakt schickt dann einen einmaligen Code an die Adresse ciniel.app/auth/callback zurück, und die App tauscht ihn bei Trakt gegen das Token ein. Die App fängt diese Adresse normalerweise ab, bevor die Seite lädt. Geschieht das nicht, öffnet Ihr Browser die Seite auf dieser Website, und deren Hosting-Anbieter verarbeiten den Abruf einschließlich des Codes wie in <a href="#de-website">Abschnitt 12</a> beschrieben. Für andere ist der Code nutzlos: Zum Eintauschen braucht es außerdem einen Schlüssel, der für jede Anmeldung neu erzeugt wird und den nur die App auf Ihrem Gerät hat.</p>
+        <p>Profilbilder (Ihr eigenes in Ihrem Profil sowie die beim Import und neben Kommentaren angezeigten) werden nur von Trakts eigenen Servern (trakt.tv und seinen Subdomains) geladen, die dabei Ihre IP-Adresse erhalten. Ein Bild, das Trakt unter einer anderen Adresse angibt, lädt die App nicht; stattdessen erscheint ein Platzhalter.</p>
         <p>Für die Daten in Ihrem Trakt-Konto gelten die <a href="https://trakt.tv/terms">Nutzungsbedingungen</a> und die <a href="https://trakt.tv/privacy">Datenschutzerklärung</a> von Trakt, einschließlich der Privatsphäre-Einstellungen Ihres Profils. <strong>Rechtsgrundlage:</strong> Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO.</p>
-        <p>Sie können die Verbindung jederzeit trennen, indem Sie sich in Ihrem Profil abmelden. Die App bittet Trakt dann, ihren Zugriff zu widerrufen, löscht die Token, die gespeicherten Trakt-Profildaten und noch nicht gesendete Änderungen von Ihrem Gerät und beendet die Synchronisierung; Ihr Journal bleibt auf Ihrem Gerät. Was bereits in Ihr Trakt-Konto geschrieben wurde, bleibt dort, bis Sie es auf trakt.tv entfernen. Wenn Sie die App löschen, ohne die Verbindung vorher zu trennen, widerrufen Sie den Zugriff von Ciniel bitte in den Einstellungen Ihres Trakt-Kontos.</p>
+        <p>Sie können die Verbindung jederzeit trennen, indem Sie sich in Ihrem Profil abmelden. Die App bittet Trakt dann, ihren Zugriff zu widerrufen, löscht die Token, die gespeicherten Trakt-Profildaten und noch nicht gesendete Änderungen von Ihrem Gerät und beendet die Synchronisierung; Ihr Journal bleibt auf Ihrem Gerät. Was bereits in Ihr Trakt-Konto geschrieben wurde, bleibt dort, bis Sie es auf trakt.tv entfernen. Wenn Sie die App löschen, ohne die Verbindung vorher zu trennen, widerrufen Sie den Zugriff von Ciniel bitte in den Einstellungen Ihres Trakt-Kontos. Eine einmalige Anmeldung für einen Import müssen Sie nicht trennen; wird Ciniel nach einem Import auf trakt.tv noch unter Ihren verbundenen Apps geführt, können Sie den Zugriff dort widerrufen.</p>
 
         <h2 id="de-letterboxd">5. Letterboxd-Import</h2>
         <p>Ciniel ist nicht mit Letterboxd verbunden. Für den Import laden Sie Ihren Datenexport selbst bei Letterboxd herunter und wählen die Datei in Ciniel aus. Die App liest sie auf Ihrem Gerät und übernimmt die darin enthaltenen Filme mit dem Datum jeder Sichtung, die Bewertungen, erneuten Sichtungen, Rezensionen und die Merkliste in Ihr Journal, zusammen mit der Letterboxd-Webadresse (URL) jedes Eintrags, damit ein späterer Import eines neueren Exports keine Doppelungen erzeugt. Die Datei wird nirgendwohin hochgeladen, und an Letterboxd wird nichts gesendet. Um jeden Film zuzuordnen, werden Titel und Erscheinungsjahr bei TMDB nachgeschlagen (<a href="#de-tmdb">Abschnitt 3</a>). <strong>Rechtsgrundlage:</strong> Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO.</p>
 
-        <h2 id="de-icloud">6. iCloud-Synchronisierung (Ciniel Pro)</h2>
-        <p>Mit Ciniel Pro kann Ihr Journal über Apples iCloud (CloudKit) zwischen Ihrem iPhone und iPad synchronisiert werden. Es liegt in der privaten iCloud-Datenbank Ihres Apple Accounts. Wir haben darauf keinen Zugriff. Apple speichert die Daten nach den iCloud-Bedingungen und der <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie von Apple</a>. Sind Sie nicht bei iCloud angemeldet oder haben Sie iCloud für Ciniel ausgeschaltet, wird nichts synchronisiert.</p>
-        <p>Sie können die Synchronisierung unter Einstellungen → [Ihr Name] → iCloud beenden und die synchronisierte Kopie in den iCloud-Speichereinstellungen löschen. Das Löschen der App löscht die iCloud-Kopie nicht. Endet Pro, endet auch die Synchronisierung, und jedes Gerät behält seinen Stand. <strong>Rechtsgrundlage:</strong> Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO.</p>
+        <h2 id="de-icloud">6. iCloud-Synchronisierung</h2>
+        <p>Ciniel synchronisiert Ihr Journal noch nicht über iCloud, und die App sendet nichts an iCloud. Bevor es eine iCloud-Synchronisierung gibt, beschreiben wir sie in diesem Abschnitt und weisen in der App oder in den Versionshinweisen im App Store darauf hin (<a href="#de-aenderungen">Abschnitt 19</a>).</p>
+        <p>Gerätebackups sind davon unabhängig: Wenn Sie iCloud-Backup nutzen, nimmt iOS die Daten von Ciniel darin auf (<a href="#de-speicherdauer">Abschnitt 14</a>).</p>
 
         <h2 id="de-kaeufe">7. Käufe und Ciniel Pro</h2>
         <p>Ciniel Pro wird über Apples App Store gekauft. Zahlung und Abrechnung übernimmt Apple; Ihren Namen, Ihre E-Mail-Adresse oder Zahlungsdaten erhalten wir nie. Ihr Gerät erhält von Apple einen signierten Kaufnachweis (welcher Tarif, Beginn und Ende, ob ein kostenloser Testzeitraum läuft), den Ciniel auf dem Gerät prüft, um Pro freizuschalten. Die Zahl der verbrauchten kostenlosen Einträge wird auf Ihrem Gerät gespeichert. Von Apple erhalten wir nur Verkaufs- und Abonnementberichte, die Sie nicht identifizieren. <strong>Rechtsgrundlage:</strong> Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO. Apple verarbeitet Kaufdaten nach seiner eigenen <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a>.</p>
@@ -347,15 +356,14 @@
         <p>Einige der oben beschriebenen Dienste haben ihren Sitz in den USA:</p>
         <ul>
           <li><strong>GitHub und Cloudflare</strong> (diese Website) sind nach dem EU-US-Datenschutzrahmen (EU-U.S. Data Privacy Framework) zertifiziert; die Übermittlung ist daher durch den Angemessenheitsbeschluss der Europäischen Kommission gedeckt (Art.&nbsp;45 DSGVO). Der Auftragsverarbeitungsvertrag von Cloudflare enthält zusätzlich die EU-Standardvertragsklauseln (Art.&nbsp;46 Abs.&nbsp;2 lit.&nbsp;c DSGVO), die gelten würden, falls dieser Beschluss entfiele.</li>
-          <li><strong>Apple</strong> erbringt App Store und iCloud für Nutzer in der EU und unser E-Mail-Postfach für uns über die Apple Distribution International Ltd. in Irland und übermittelt Daten auf Grundlage von Standardvertragsklauseln an die Apple Inc. in den USA, wie in seiner <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a> beschrieben.</li>
-          <li><strong>TMDB</strong> (TiVo Platform Technologies LLC, Xperi-Gruppe) und <strong>Trakt</strong> (Trakt, Inc.) sind nicht nach dem EU-US-Datenschutzrahmen zertifiziert; ein Angemessenheitsbeschluss besteht für sie nicht. Die App sendet ihnen die in den Abschnitten 3 und 4 beschriebenen Daten direkt von Ihrem Gerät, und nur, wenn Sie eine Funktion nutzen, die auf diese Dienste angewiesen ist. Dasselbe gilt für die von Trakt bestimmten Server, möglicherweise außerhalb der EU, von denen Profilbilder geladen werden (Abschnitt 4); sie erhalten Ihre IP-Adresse. Diese Übermittlungen sind erforderlich, um Ihnen die jeweils genutzte Funktion bereitzustellen (Art.&nbsp;49 Abs.&nbsp;1 lit.&nbsp;b DSGVO). Die Empfänger verarbeiten die Daten nach ihren eigenen Datenschutzerklärungen.</li>
+          <li><strong>Apple</strong> erbringt den App Store für Nutzer in der EU und unser E-Mail-Postfach für uns über die Apple Distribution International Ltd. in Irland und übermittelt Daten auf Grundlage von Standardvertragsklauseln an die Apple Inc. in den USA, wie in seiner <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a> beschrieben.</li>
+          <li><strong>TMDB</strong> (TiVo Platform Technologies LLC, Xperi-Gruppe) und <strong>Trakt</strong> (Trakt, Inc.) sind nicht nach dem EU-US-Datenschutzrahmen zertifiziert; ein Angemessenheitsbeschluss besteht für sie nicht. Die App sendet ihnen die in den Abschnitten 3 und 4 beschriebenen Daten direkt von Ihrem Gerät, und nur, wenn Sie eine Funktion nutzen, die auf diese Dienste angewiesen ist. Diese Übermittlungen sind erforderlich, um Ihnen die jeweils genutzte Funktion bereitzustellen (Art.&nbsp;49 Abs.&nbsp;1 lit.&nbsp;b DSGVO). Die Empfänger verarbeiten die Daten nach ihren eigenen Datenschutzerklärungen.</li>
         </ul>
         <p>Soweit kein Angemessenheitsbeschluss gilt, können US-Behörden unter Umständen auf in den USA gespeicherte Daten zugreifen, und Ihre Möglichkeiten, Ihre Rechte durchzusetzen, können geringer sein als in der EU.</p>
 
         <h2 id="de-speicherdauer">14. Speicherdauer und Löschung</h2>
         <ul>
-          <li><strong>Auf Ihrem Gerät:</strong> bis Sie die Daten löschen. Einträge können Sie jederzeit in der App löschen; mit dem Löschen der App werden ihre Daten vom Gerät entfernt, außer den Trakt-Token im iOS-Schlüsselbund: Diese behält iOS, bis Ciniel erneut installiert wird, und die App löscht sie dann. Widerrufen Sie den Zugriff von Ciniel auf trakt.tv, sind sie sofort nutzlos.</li>
-          <li><strong>In iCloud:</strong> bis Sie die Daten in den iCloud-Speichereinstellungen löschen (<a href="#de-icloud">Abschnitt 6</a>).</li>
+          <li><strong>Auf Ihrem Gerät:</strong> bis Sie die Daten löschen. Einträge können Sie jederzeit in der App löschen; mit dem Löschen der App werden ihre Daten vom Gerät entfernt, außer den Trakt-Token im iOS-Schlüsselbund: Diese behält iOS, bis Ciniel erneut installiert wird, und die App löscht sie dann. Widerrufen Sie den Zugriff von Ciniel auf trakt.tv, sind sie sofort nutzlos. Das Token einer einmaligen Anmeldung für einen Import wird nie gespeichert (<a href="#de-trakt">Abschnitt 4</a>).</li>
           <li><strong>In Ihrem Trakt-Konto:</strong> unter Ihrer und Trakts Kontrolle, nicht unserer (<a href="#de-trakt">Abschnitt 4</a>).</li>
           <li><strong>In Gerätebackups:</strong> iCloud-Backups und Backups auf einem Computer enthalten die Daten von Ciniel, bis diese Backups gelöscht werden.</li>
           <li><strong>E-Mails an uns:</strong> wie in <a href="#de-email">Abschnitt 11</a> beschrieben.</li>
@@ -364,7 +372,7 @@
 
         <h2 id="de-rechte">15. Ihre Rechte</h2>
         <p>Nach der DSGVO haben Sie das Recht auf Auskunft (Art.&nbsp;15), Berichtigung (Art.&nbsp;16), Löschung (Art.&nbsp;17), Einschränkung der Verarbeitung (Art.&nbsp;18), Datenübertragbarkeit (Art.&nbsp;20) und Widerspruch (Art.&nbsp;21).</p>
-        <p>Da Ihr Journal auf Ihrem Gerät und in Ihrer eigenen iCloud liegt, nicht bei uns, können Sie es jederzeit selbst in der App einsehen, berichtigen und löschen. Wir haben keinen Zugriff darauf und können es daher weder herausgeben noch für Sie löschen. Jede Anfrage beantworten wir trotzdem und teilen Ihnen mit, ob und welche Daten wir über Sie haben; in der Praxis sind das nur E-Mails, die Sie uns geschickt haben. Schreiben Sie an <!--email_off--><a href="mailto:hello@ciniel.app">hello@ciniel.app</a><!--/email_off-->; wir antworten innerhalb eines Monats.</p>
+        <p>Da Ihr Journal auf Ihrem Gerät liegt, nicht bei uns, können Sie es jederzeit selbst in der App einsehen, berichtigen und löschen. Wir haben keinen Zugriff darauf und können es daher weder herausgeben noch für Sie löschen. Jede Anfrage beantworten wir trotzdem und teilen Ihnen mit, ob und welche Daten wir über Sie haben; in der Praxis sind das nur E-Mails, die Sie uns geschickt haben. Schreiben Sie an <!--email_off--><a href="mailto:hello@ciniel.app">hello@ciniel.app</a><!--/email_off-->; wir antworten innerhalb eines Monats.</p>
 
         <div class="legal__callout">
           <p><strong>Ihr Widerspruchsrecht.</strong> Soweit wir Ihre Daten auf Grundlage berechtigter Interessen verarbeiten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO) – bei der Auslieferung dieser Website, bei Absturzberichten, bei der Beantwortung allgemeiner Nachrichten und bei der Aufbewahrung von Korrespondenz bis zur Verjährung –, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch einzulegen (Art.&nbsp;21 Abs.&nbsp;1 DSGVO). Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
@@ -393,7 +401,7 @@
         <p>Ciniel richtet sich nicht an Kinder unter 13 Jahren. Wer jünger als 16 ist, darf die App nur mit Zustimmung eines Elternteils oder einer sorgeberechtigten Person nutzen (siehe <a href="/terms#de-alter">Nutzungsbedingungen</a>). Die App fragt nicht nach dem Alter und erhebt nichts, was ein Kind identifizieren würde. Wenn Sie glauben, dass ein Kind uns ohne Erlaubnis personenbezogene Daten per E-Mail geschickt hat, sagen Sie uns Bescheid, und wir löschen sie.</p>
 
         <h2 id="de-sicherheit">18. Sicherheit</h2>
-        <p>Ihr Journal ist auf Ihrem Gerät durch die Datenverschlüsselung von iOS geschützt, Trakt-Token durch den iOS-Schlüsselbund. Alle Verbindungen der App und dieser Website sind verschlüsselt (HTTPS). Kein System ist vollkommen sicher; schützen Sie Ihr Gerät daher mit einem Code.</p>
+        <p>Ihr Journal ist auf Ihrem Gerät durch die Datenverschlüsselung von iOS geschützt, die Token eines verbundenen Trakt-Kontos durch den iOS-Schlüsselbund. Alle Verbindungen der App und dieser Website sind verschlüsselt (HTTPS). Kein System ist vollkommen sicher; schützen Sie Ihr Gerät daher mit einem Code.</p>
 
         <h2 id="de-aenderungen">19. Änderungen dieser Erklärung</h2>
         <p>Wenn sich Ciniel oder die Rechtslage ändert, passen wir diese Erklärung und das Datum oben an. Betrifft eine Änderung den Umgang mit Ihren Daten wesentlich, etwa weil ein neuer Dienst Daten erhält, weisen wir vor ihrem Inkrafttreten in der App oder in den Versionshinweisen im App Store darauf hin. Frühere Fassungen erhalten Sie auf Anfrage.</p>
