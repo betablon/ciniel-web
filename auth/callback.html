@@ -6,7 +6,8 @@
 <title>Back to Ciniel</title>
 <meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
-<!-- Trakt sends the app's sign-in code here. The app's sign-in sheet catches
+<!-- Trakt sends the app's sign-in code here, from both the one-time import
+     sign-in and Connect Trakt. The app's sign-in sheet catches
      this address before it loads (ciniel.app is tied to the app by
      /.well-known/apple-app-site-association), so this page only shows when
      that handoff didn't happen. The code is useless without the app's PKCE
@@ -31,7 +32,7 @@
     <p class="eyebrow">Trakt</p>
     <h1 class="h2">Head back to Ciniel.</h1>
     <div class="legal__group">
-      <p class="body">Trakt sends you here after you let Ciniel in. The app normally picks this up before the page even loads, so this time the sign-in didn&rsquo;t reach it. Close this window and tap Connect Trakt again.</p>
+      <p class="body">Trakt sends you here after you sign in to it from Ciniel, for an import or to connect your account. The app normally picks this up before the page even loads, so this time the sign-in didn&rsquo;t reach it. Close this window and start the sign-in again in Ciniel.</p>
     </div>
   </div>
 </main>
